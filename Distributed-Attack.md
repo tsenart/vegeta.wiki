@@ -32,7 +32,7 @@ $ for machine in "10.0.1.1 10.0.2.1 10.0.3.1"; do
 The report sub command accepts multiple result files in a comma separated list. It will read them all and sort them by timestamp before passing them to the report function.
 
 ```shell
-$ vegeta report -input="10.0.1.1.dat,10.0.2.1.data,10.0.3.1.dat"
+$ vegeta report -input="10.0.1.1.dat,10.0.2.1.dat,10.0.3.1.dat"
 Requests      [total]               300000
 Latencies     [mean, 95, 99, max]   223.340085ms, 326.913687ms, 416.537743ms, 7.788103259s
 Bytes In      [total, mean]         3714690, 3095.57
