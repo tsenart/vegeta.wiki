@@ -1,20 +1,22 @@
-Whenever your test can't be conduced due to Vegeta hitting machine limits such as open files, memory, cpu or network bandwidth, it is a good idea to use Vegeta in a distributed manner.
-In a hypothetic scenario where the wanted attack rate is 30k requests per second, let's assume we have 3 machines available to us in a data center, all of them quite idle and connected to different network switches.
+Whenever your test can't be conducted due to Vegeta hitting machine limits such as open files, memory, CPU or network bandwidth, it's a good idea to use Vegeta in a distributed manner.
+
+In a hypothetical scenario where the desired attack rate is 30k requests per second, let's assume we have 3 machines available to us in a data center, all of them quite idle and connected to different network switches.
 First of all, we need to install vegeta on all of those machines.
+
 ```shell
 $ for machine in "10.0.1.1 10.0.2.1 10.0.3.1"; do
     scp vegeta $machine:~/bin/vegeta &
   done
 ```
 
-Make sure the open file descriptor limits and processes limits are set to a high number for your user **on each machine**. Get and set this with the following commands:
+Make sure the open file descriptor and process limits are set to a high number for your user **on each machine**. Get and set these values with the following commands:
 
 ```shell
 $ ulimit -n # file descriptors
 $ ulimit -u # processes / threads
 ```
 
-After this is done we are ready to start the attack. All we need to do is to divide the intended rate by the number of machines and use that number on each attack. I will use [pdsh](https://code.google.com/p/pdsh/) for the orchestration.
+After this is done, we're ready to start the attack. All we need to do is to divide the intended rate by the number of machines, and use that number on each attack. I will use [pdsh](https://code.google.com/p/pdsh/) for the orchestration.
 
 ```shell
 $ pdsh -b -w '10.0.1.1,10.0.2.1,10.0.3.1' \
@@ -29,7 +31,7 @@ $ for machine in "10.0.1.1 10.0.2.1 10.0.3.1"; do
   done
 ```
 
-The report sub command accepts multiple result files in a comma separated list. It will read them all and sort them by timestamp before passing them to the report function.
+The `report` subcommand accepts multiple result files in a comma separated list. It will read them all and sort them by timestamp before passing them to the report function.
 
 ```shell
 $ vegeta report -input="10.0.1.1.dat,10.0.2.1.dat,10.0.3.1.dat"
