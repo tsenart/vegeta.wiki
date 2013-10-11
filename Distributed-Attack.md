@@ -7,7 +7,7 @@ $ for machine in "10.0.1.1 10.0.2.1 10.0.3.1"; do
   done
 ```
 
-Make sure the open file descriptor limits and processes limits are set to a high number for your user on each machine. Get and set this with the following commands:
+Make sure the open file descriptor limits and processes limits are set to a high number for your user **on each machine**. Get and set this with the following commands:
 
 ```shell
 $ ulimit -n # file descriptors
