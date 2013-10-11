@@ -14,7 +14,7 @@ $ ulimit -n # file descriptors
 $ ulimit -u # processes / threads
 ```
 
-After this is done we are ready to start the attack. All we need to do is to divide the intended rate by number of machines and use that number on each attack. I will use [pdsh](https://code.google.com/p/pdsh/) for the orchestration.
+After this is done we are ready to start the attack. All we need to do is to divide the intended rate by the number of machines and use that number on each attack. I will use [pdsh](https://code.google.com/p/pdsh/) for the orchestration.
 
 ```shell
 $ pdsh -b -w '10.0.1.1,10.0.2.1,10.0.3.1' \
@@ -27,7 +27,6 @@ After the previous command finishes, we can gather the result files to use on ou
 $ for machine in "10.0.1.1 10.0.2.1 10.0.3.1"; do
     scp $machine:~/result.dat $machine.dat &
   done
-$
 ```
 
 The report sub command accepts multiple result files in a comma separated list. It will read them all and sort them by timestamp before passing them to the report function.
